@@ -81,11 +81,19 @@ If you would like to see an example of this configuration, check `\core\config\b
 
 ##Functionality/Features
 This section will explain most of PingBot2's functions/features.
+
 `message-delete` : Whenever a user deletes their message, PingBot will send the deleted message back. (If you want to disable this feature, set `enable_delete_msg` to false. This is recommended if a bot contains a clear-messages command.)
+
 `welcome-messenger` : Whenever a new user joins, PingBot will inform everyone (does not mention everyone) that a new user has joined.
+
 `offline-messenger` : If a user is offline and they are mentioned, PingBot will private-message the offline user the message.
+
 `random-games` : This function changes PingBots currently-playing game to a new game from a list at a certain time. PingBot gets the list of games from the `games` section in `bot.json`
+
 `random-names` : (Not recommended) This function changes PingBots name to a different name from a list at a certain time. PingBot gets the list of names from, you guessed it, the `names` section in `bot.json`
+
 `Custom commands` : This allows users (or just `admins`) to set their own commands via a command.
+
 `osu! commands` : Pretty self-explanatory. This will retrieve osu! (mostly user) information. Later on, support for beatmaps and other statistics will be added.
+
 `Weather commands` : Also pretty self-explanatory. This will retrieve weather information based on a zip code that is supplied with the command.
