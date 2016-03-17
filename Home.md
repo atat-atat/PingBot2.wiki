@@ -1,3 +1,5 @@
+#(This information refers to version 2.0.8. Because that is currently not released, all of the information below should not be taken into account.)
+
 #PingBot 2 Wiki
 Welcome to the PingBot2 wiki, this wiki will provide instructions for installing PingBot2, as well as its functionality.
 
