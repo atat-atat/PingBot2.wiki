@@ -99,3 +99,9 @@ This section will explain most of PingBot2's functions/features.
 `osu! commands` : Pretty self-explanatory. This will retrieve osu! (mostly user) information. Later on, support for beatmaps and other statistics will be added.
 
 `Weather commands` : Also pretty self-explanatory. This will retrieve weather information based on a zip code that is supplied with the command.
+
+##Known Issues
+These issues will be resolved in a future update.
+
+- custom commands may override existing commands
+- !help might not work due to amount of commands.
