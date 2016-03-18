@@ -8,6 +8,7 @@ To install PingBot2, you must have the following modules installed -
 ```
 wikipedia
 cleverbot
+PIL/Pillow
 ```
 (And Python 3.4+, of course.)
 
