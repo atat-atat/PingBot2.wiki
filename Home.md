@@ -36,7 +36,7 @@ A list of server IDs that say is disabled on.
 A list of server IDs that the welcome messenger is disabled on.
 ],
 
-"command_sets": [
+"startup_cogs": [
 A list of cogs that are enabled on startup.
 ],
 
