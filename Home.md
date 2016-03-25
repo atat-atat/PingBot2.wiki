@@ -1,5 +1,3 @@
-(This information refers to version 2.0.8. Because that is currently not released, all of the information below should not be taken into account.)
-
 #PingBot 2 Wiki
 Welcome to the PingBot2 wiki, this wiki will provide instructions for installing PingBot2, as well as its functionality.
 
@@ -13,93 +11,147 @@ PIL/Pillow
 (And Python 3.4+, of course.)
 
 ##Configuration Structure
-PingBot2's configurations are through JSON files, `if you don't know how JSON files are structured, go google it. It won't take long, I promise ;)`
+(PingBot2's configurations are through JSON files, `if you don't know how JSON files are structured, go google it. It won't take long, I promise ;)`)
 
-Here is the notated-structure-
+The configuration file is split into two files, in `user\config\bot.json`.
+
+Here is the notated structure -
+
+##bot.json
+This JSON file configures most of the bot's basic functionality.
 ```
-"admins" : [
-A list of user IDs that can access somewhat delicate commands like load, show_cogs, announce, etc.
-],
-"no_delete": [
-A list of server IDs that the message-delete function is disabled on.
-],
+{
+	"admins" : [
+	List of user IDs that are able to use somewhat sensitive bot-commands like !load, !reload, !show_cogs, etc.
+	],
 
-"banned_say_words": [
-A list of words that the say command will not output. Good for damage control if there are other bot commands that could prove harmful.
-],
+	"no_delete": [
+	List of server IDs that the delete-message system should be disabled on.
+	],
 
-"no_say": [
-A list of server IDs that say is disabled on.
-],
+	"banned_say_words": [
+	List of words that the !say command should not output.
+	],
 
-"no_welcome": [
-A list of server IDs that the welcome messenger is disabled on.
-],
+	"no_say": [
+        List of server IDs that the !say command should be disabled on.
+	],
 
-"startup_cogs": [
-A list of cogs that are enabled on startup.
-],
+	"no_welcome": [
+        List of server IDs that the welcome message system should be disabled on.
+	],
 
-"bot_name": Your bots name,
-"email": Your bots email address,
-"password": Your bots password,
-"prefix": Your command prefix.,
-"pm_help": (Boolean) Whether the bot should send the help commands to the message author,
-"enable_delete_msg": (Boolean) If the message-delete system should be enabled,
-"enable_welcome_msg": (Boolean) If the welcome messenger should be enabled,
-"enable_offline_messenger": (Boolean) If the offline messenger should be enabled,
-"enable_custom_commands": (Boolean) If custom commands should be enabled,
-"enable_osu": (Boolean) If osu! commands should be enabled,
-"enable_wunderground": (Boolean) If the weather commands should be enabled,
-"random_names": (Boolean) If randomized names should be enabled,
-"random_games": (Boolean) If the randomized currently-playing games should be enabled,
-"user_bot_changes": (Boolean) If users are allowed to change some of PingBot's temporary feature, such as, its bot name (not permanent,) currently-playing game, and change_nameorig,
+	"startup_cogs": [
+	List of cogs that should be loaded on startup (from user\extensions)
+	],
 
--- These are bot messages. --
-"description": The description of your bot,
-"no_perm_msg": When a user executes a command that they don't have permission to use,
-"only_owner": When a user executes a command that requires them to be the server owner,
-"annoyed": When a user attempts to include a banned_say_words in the say command,
-"no_kick_perm": When a user attempts to kick a user,
-"kick_forbidden": When the bot doesn't have permission to kick users,
-"kick_success": When the bot successfully kicked the user,
-"no_ban_perm": When a user attempts to use the ban command,
-"ban_forbidden": When the bot doesn't have permission to ban users,
-"ban_success": When the bot successfully bans the user,
-"no_command_pm": When a user attempts to use a no-PM command in a PM,
-"no_user_found": When the bot is unable to find a user,
+	"bot_name": Your bot name,
+	"email": Your bot's email address,
+	"password": Your bot's password,
+	"prefix": The command prefix,
+	"pm_help": Whether the help information should be sent via private-message (Recommended),
+	"enable_delete_msg": If the message-delete system should be enabled,
+	"enable_welcome_msg": If the welcome messenger should be enabled,
+	"enable_offline_messenger": If the offline messenger should be enabled,
+	"enable_custom_commands": If custom commands should be enabled (please note that this is still in progress, some commands can still be overridden),
+	"enable_osu": If osu! commands should be enabled,
+	"enable_wunderground": If weather commands should be enabled,
+	"random_games": If randomly chosen currently-playing games should be enabled,
+	"user_bot_changes": If commands like !change_name, !change_game and etc should be enabled,
+	"enable_mention_message": If the on-mention system should be enabled,
+	"mm_ifin": If the bot should trigger a message if the mention is anywhere in the authors message,
+	"description": The bot's description,
 
-"games": [
-A list of games that the random-games system chooses. (this is not used if random_games is set to false.)
-],
+	"games": [
+	List of games that the random_games function should choose. (to disable this, set random_games to false.)
+	],
+	
+	"mention_messages": [
+	List of messages that should appear of the user mentions the bot. (to disable this, set enable_mention_message to false.)
+	],
 
-"names": [
-A list of names for the random-name function to use. (this function is disabled on default.)
-],
-
-"osu_key": Your osu! key, which can be retrieved from https://osu.ppy.sh/p/api (you can disable this function via enable_osu),
-"wunderground_key": Your Wunderground API key. This API simply recieves information about the weather based on zip codes. (You can disable this function via enable_wunderground)
+	"osu_key": "Your osu! API key",
+	"wunderground_key": "Your WundergroundAPI key"
+}
 ```
-If you would like to see an example of this configuration, check `\core\config\bot.json`, or you can get more information on a specific feature via the `help.py` file.
+##messages.json
+This JSON file is what sets most of the bot's command messages.
+```
+{
+	"no_perm_msg": When the user attempts a command that they do not have permission to use,
+	"only_owner": When the user attempts a server-owner-only command,
+	"annoyed": "Nice try.",
+	"no_kick_perm": When the user attempts to kick a user (without the sufficient permission to do so),
+	"kick_forbidden": When the bot is unable to kick users,
+	"kick_success": When the bot successfully kicks a user,
+	"no_ban_perm": When the user attempts to ban a user (without the sufficient permission to do so),
+	"ban_forbidden": When the bot is unable to kick users,
+	"ban_success": When the bot successfully bans a user,
+	"no_command_pm": When a user attempts to use a no-PM command in a direct message,
+	"no_user_found": When the bot fails to find the user,
+	"invalid_invite_link.": When the bot is unable to connect to the invite link (via !join),
+	"success_command": When something went right,
+	"server_farewell": When the bot leaves the server,
+	"logout": When the bot logs out via !close or !exit,
+	"avatar_rf_change_success": When the bot changed its avatar to the recently downloaded avatar
+}
+```
+##List of commands
+This is a list of built-in commands.
 
-##Functionality/Features
-This section will explain most of PingBot2's functions/features.
-
-`message-delete` : Whenever a user deletes their message, PingBot will send the deleted message back. (If you want to disable this feature, set `enable_delete_msg` to false. This is recommended if a bot contains a clear-messages command.)
-
-`welcome-messenger` : Whenever a new user joins, PingBot will inform everyone (does not mention everyone) that a new user has joined.
-
-`offline-messenger` : If a user is offline and they are mentioned, PingBot will private-message the offline user the message.
-
-`random-games` : This function changes PingBots currently-playing game to a new game from a list at a certain time. PingBot gets the list of games from the `games` section in `bot.json`
-
-`random-names` : (Not recommended) This function changes PingBots name to a different name from a list at a certain time. PingBot gets the list of names from, you guessed it, the `names` section in `bot.json`
-
-`Custom commands` : This allows users (or just `admins`) to set their own commands via a command.
-
-`osu! commands` : Pretty self-explanatory. This will retrieve osu! (mostly user) information. Later on, support for beatmaps and other statistics will be added.
-
-`Weather commands` : Also pretty self-explanatory. This will retrieve weather information based on a zip code that is supplied with the command.
+|Command   |Command Information      |
+|----------|-------------------------|
+|load     |Loads an extension (from user\extensions)|
+|unload   |Unloads an extension|
+|reload   |Reloads all currently loaded extensions|
+|show_cogs|Shows a list of currently loaded/install extensions|
+|announce |Sends a message to all currently-connected servers.|
+|servers  |Returns the amount of servers the bot is connected to.|
+|version  |Returns the currently installed bot version, as well as the latest version.|
+|join     |Joins an invite link.|
+|leave    |Leaves the currently connected server.|
+|ping     |Ping!|
+|close    |Closes the bot's connection.|
+|exit     |A more formal bot disconnect command.|
+|command_add|Adds a custom command.|
+|join_data|Returns the join date of a user.|
+|game     |Returns the currently-playing game of a user.|
+|userid   |Returns the ID of a user.|
+|serverid |Returns the ID of the current server.|
+|chanid   |Returns the ID of the current channel.|
+|userinfo |Returns information regarding a user.|
+|serverinfo|Returns information regarding the current server.|
+|avatar   |Returns the avatar of a user.|
+|osu_user |Returns information regarding an osu! user. (This command may be slow)|
+|weather  |Returns information about the weather based on a zip code.|
+|google   |Yields a search result from Google.|
+|youtube  |Yields a search result from YouTube. (This command may be slow)|
+|urban    |Returns the Urban Dictionary definition of a word.|
+|wiki     |Returns the summary of a topic from Wikipedia.|
+|clever   |Sends a message to Cleverbot.|
+|waifu    |Waifu alert.|
+|whois_waifu|Returns the bot's personal waifu.|
+|say      |Outputs a message via PingBot.|
+|chan_say |Output a message specified to a server channel.|
+|direct_say|Output a message to a user in the form of a direct-message.|
+|change_game|Changes the bot's currently playing game. (Not permanently.)|
+|change_name|Changes the bot's name.|
+|change_nameorig|Changes the bot's name back to its original name.|
+|change_avatar|Changes bot's avatar to a URL.|
+|change_avatarorig|Changes the bot's avatar back to the original avatar.|
+|change_avatar_dl|Changes the bot's avatar to the recently downloaded avatar.|
+|change_orig|Change all of bot's information back to its original (bot name, and avatar)|
+|rip      |Outputs a message onto a picture of a tombstone.|
+|notes    |A group of commands that store various information (mainly messages/links.)|
+|notes add|Adds a note.|
+|notes edit|Edits a note.|
+|notes list|Lists all notes.|
+|welcome_edit|Edits the server's welcome message.|
+|whichone (x or x)|Selects a choice.|
+|pm        |Sends a direct-message to a user.|
+|mention   |Mentions a user.|
+|kick      |Kicks a user.|
+|ban       |Bans a user.|
 
 ##Known Issues
 These issues will be resolved in a future update.
