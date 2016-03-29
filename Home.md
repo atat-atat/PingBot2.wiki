@@ -46,6 +46,7 @@ This JSON file configures most of the bot's basic functionality.
 	],
 
 	"bot_name": Your bot name,
+        "bot_token": Your bot's token. (If you do not want to use a bot account, simply delete this section from your config file.)
 	"email": Your bot's email address,
 	"password": Your bot's password,
 	"prefix": The command prefix,
