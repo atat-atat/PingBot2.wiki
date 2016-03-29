@@ -153,6 +153,18 @@ This is a list of built-in commands.
 |mention   |Mentions a user.|
 |kick      |Kicks a user.|
 |ban       |Bans a user.|
+|get_logs  |Retrieves logs of a user or a channel per length.|
+|get_logs bot X |Retrieves chat logs regarding the bot. (X determines how many messages should be retrieved.)|
+|get_logs user X|Retrieves chat logs from a specific user. (X determines how many messages should be retrieved.)|
+|get_logs all X |Retrieves all chat logs from the channel. (X determines how many messages should be retrieved.)|
+|clean_logs |Clears previously sent chat-messages.|
+|clean_logs bot X|Clears previous messages sent by the bot.|
+|clean_logs user X|Clears previous messages sent by a user.|
+|clean_logs all X|Clears all previously sent messages.|
+|find|Finds a user or channel based on a keyword.|
+|find user X|Finds a user based on a keyword.|
+|find channel X|Finds a channel based on a keyword.|
+|get_invite <Server Name>|Gets the invite URL of a server that the bot is connected to.|
 
 ##Known Issues
 These issues will be resolved in a future update.
