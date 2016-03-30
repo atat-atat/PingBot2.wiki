@@ -169,5 +169,5 @@ This is a list of built-in commands.
 ##Known Issues
 These issues will be resolved in a future update.
 
-- custom commands may override existing commands
+- !join command might now work due to a Forbidden error.
 - !help might not work due to amount of commands.
