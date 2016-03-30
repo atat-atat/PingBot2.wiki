@@ -140,7 +140,6 @@ This is a list of built-in commands.
 |change_nameorig|Changes the bot's name back to its original name.|
 |change_avatar|Changes bot's avatar to a URL.|
 |change_avatarorig|Changes the bot's avatar back to the original avatar.|
-|change_avatar_dl|Changes the bot's avatar to the recently downloaded avatar.|
 |change_orig|Change all of bot's information back to its original (bot name, and avatar)|
 |rip      |Outputs a message onto a picture of a tombstone.|
 |notes    |A group of commands that store various information (mainly messages/links.)|
