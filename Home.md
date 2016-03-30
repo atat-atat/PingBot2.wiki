@@ -13,7 +13,7 @@ PIL/Pillow
 ##Configuration Structure
 (PingBot2's configurations are through JSON files.)
 
-The configuration file is split into two files, in `user\config\bot.json`.
+The configuration file is split into two files, in `\user\config\`.
 
 Here is the notated structure -
 
