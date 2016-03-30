@@ -11,7 +11,7 @@ PIL/Pillow
 (And Python 3.4+, of course.)
 
 ##Configuration Structure
-(PingBot2's configurations are through JSON files, `if you don't know how JSON files are structured, go google it. It won't take long, I promise ;)`)
+(PingBot2's configurations are through JSON files.)
 
 The configuration file is split into two files, in `user\config\bot.json`.
 
